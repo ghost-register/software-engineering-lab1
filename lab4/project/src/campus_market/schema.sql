@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE TABLE IF NOT EXISTS reservations (
  id TEXT PRIMARY KEY, product_id TEXT NOT NULL REFERENCES products(id),
  buyer_id TEXT NOT NULL REFERENCES users(id), price_snapshot INTEGER NOT NULL,
+ title_snapshot TEXT,
  status TEXT NOT NULL CHECK(status IN
  ('PENDING_SELLER','SELLER_CONFIRMED','CANCELLED','REJECTED','CLOSED','COMPLETED')),
  reason TEXT, created_at TEXT NOT NULL, confirmed_at TEXT, completed_at TEXT

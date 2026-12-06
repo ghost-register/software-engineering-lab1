@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-06T04:32:27Z",
+  "generated_at": "2026-12-06T04:43:41Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 0,
@@ -15,7 +15,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\__init__.py": {
+    "test/baseline/src/campus_market\\__init__.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -28,7 +28,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\auth.py": {
+    "test/baseline/src/campus_market\\auth.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -41,7 +41,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\cli.py": {
+    "test/baseline/src/campus_market\\cli.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -54,7 +54,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\database.py": {
+    "test/baseline/src/campus_market\\database.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -67,7 +67,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\domain.py": {
+    "test/baseline/src/campus_market\\domain.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -80,7 +80,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\governance.py": {
+    "test/baseline/src/campus_market\\governance.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -93,7 +93,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\images.py": {
+    "test/baseline/src/campus_market\\images.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -106,7 +106,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\maintenance.py": {
+    "test/baseline/src/campus_market\\maintenance.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -119,7 +119,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\products.py": {
+    "test/baseline/src/campus_market\\products.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -132,7 +132,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\queries.py": {
+    "test/baseline/src/campus_market\\queries.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 7,
       "CONFIDENCE.MEDIUM": 0,
@@ -145,7 +145,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\repository.py": {
+    "test/baseline/src/campus_market\\repository.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 1,
       "CONFIDENCE.MEDIUM": 2,
@@ -158,7 +158,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\seed.py": {
+    "test/baseline/src/campus_market\\seed.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 1,
@@ -171,7 +171,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\service.py": {
+    "test/baseline/src/campus_market\\service.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -184,7 +184,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\trading.py": {
+    "test/baseline/src/campus_market\\trading.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -197,7 +197,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\validation.py": {
+    "test/baseline/src/campus_market\\validation.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -210,7 +210,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "work/submission-repository/lab4/project/src/campus_market\\web.py": {
+    "test/baseline/src/campus_market\\web.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -229,7 +229,7 @@
       "code": "77             where = \" AND \".join(clauses) or \"1=1\"\n78             total = repo.one(f\"SELECT count(*) FROM products p WHERE {where}\", parameters)[0]\n79             rows = repo.all(\n",
       "col_offset": 31,
       "end_col_offset": 69,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -249,7 +249,7 @@
       "code": "79             rows = repo.all(\n80                 \"SELECT p.*,u.username AS seller_name FROM products p \"\n81                 \"JOIN users u ON u.id=p.seller_id \"\n82                 f\"WHERE {where} ORDER BY {orders[sort]} LIMIT ? OFFSET ?\",\n83                 (*parameters, size, (page - 1) * size),\n",
       "col_offset": 16,
       "end_col_offset": 24,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -271,7 +271,7 @@
       "code": "143             return repo.all(\n144                 \"SELECT r.*,p.title,p.seller_id,p.status AS product_status \"\n145                 f\"FROM reservations r JOIN products p ON p.id=r.product_id WHERE {column}=? \"\n146                 \"ORDER BY r.created_at DESC,r.id\",\n147                 (actor.id,),\n",
       "col_offset": 16,
       "end_col_offset": 81,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -293,7 +293,7 @@
       "code": "235             repo.admin(actor_id)\n236             total = repo.one(f\"SELECT count(*) FROM audit_logs WHERE {where}\", parameters)[0]\n237             rows = repo.all(\n",
       "col_offset": 31,
       "end_col_offset": 69,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -313,7 +313,7 @@
       "code": "237             rows = repo.all(\n238                 f\"SELECT * FROM audit_logs WHERE {where} \"\n239                 \"ORDER BY created_at DESC,id LIMIT 50 OFFSET ?\",\n240                 (*parameters, (page - 1) * 50),\n",
       "col_offset": 18,
       "end_col_offset": 49,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -334,7 +334,7 @@
       "code": "253             published = repo.one(\n254                 \"SELECT count(*) FROM products p WHERE first_published_at>=? \"\n255                 f\"AND first_published_at<?{category_sql}\",\n256                 parameters,\n",
       "col_offset": 16,
       "end_col_offset": 42,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -355,7 +355,7 @@
       "code": "258             completed = repo.one(\n259                 \"SELECT count(*),coalesce(sum(r.price_snapshot),0) FROM reservations r \"\n260                 \"JOIN products p ON p.id=r.product_id WHERE r.status='COMPLETED' \"\n261                 f\"AND r.completed_at>=? AND r.completed_at<?{category_sql}\",\n262                 parameters,\n",
       "col_offset": 16,
       "end_col_offset": 60,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\queries.py",
+      "filename": "test/baseline/src/campus_market\\queries.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -377,7 +377,7 @@
       "code": "44         \"\"\"Resolve a domain object without accepting a dynamic column name.\"\"\"\n45         row = self.one(f\"SELECT * FROM {self._table(table)} WHERE id=?\", (identifier,))\n46         if row is None:\n",
       "col_offset": 25,
       "end_col_offset": 39,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\repository.py",
+      "filename": "test/baseline/src/campus_market\\repository.py",
       "issue_confidence": "LOW",
       "issue_cwe": {
         "id": 89,
@@ -397,7 +397,7 @@
       "code": "58         self.connection.execute(\n59             f\"INSERT INTO {table} ({names}) VALUES ({placeholders})\", tuple(values.values())\n60         )\n",
       "col_offset": 14,
       "end_col_offset": 26,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\repository.py",
+      "filename": "test/baseline/src/campus_market\\repository.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 89,
@@ -417,7 +417,7 @@
       "code": "68         self.connection.execute(\n69             f\"UPDATE {table} SET {assignments} WHERE id=?\", (*values.values(), identifier)\n70         )\n",
       "col_offset": 14,
       "end_col_offset": 21,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\repository.py",
+      "filename": "test/baseline/src/campus_market\\repository.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 89,
@@ -437,7 +437,7 @@
       "code": "9 \n10 DEMO_PASSWORD = \"Campus2026\"\n11 \n",
       "col_offset": 16,
       "end_col_offset": 28,
-      "filename": "work/submission-repository/lab4/project/src/campus_market\\seed.py",
+      "filename": "test/baseline/src/campus_market\\seed.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 259,

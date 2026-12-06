@@ -38,6 +38,10 @@ class Database:
             connection.execute("PRAGMA journal_mode=WAL")
             script = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
             connection.executescript(script)
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(reservations)")}
+            if "title_snapshot" not in columns:
+                connection.execute("ALTER TABLE reservations ADD COLUMN title_snapshot TEXT")
+            # Old titles cannot be recovered reliably from a seller's current draft.
 
     @contextmanager
     def read(self):

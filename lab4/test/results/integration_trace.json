@@ -1,0 +1,39 @@
+{
+  "method": "真实HTTP自顶向下集成",
+  "module_calls": {
+    "web.py": 110,
+    "auth.py": 58,
+    "domain.py": 175,
+    "database.py": 196,
+    "repository.py": 914,
+    "service.py": 33,
+    "products.py": 15,
+    "validation.py": 35,
+    "images.py": 2,
+    "queries.py": 7,
+    "trading.py": 15
+  },
+  "module_count": 11,
+  "steps": [
+    {
+      "step": "创建草稿",
+      "expected": "DRAFT",
+      "actual": "DRAFT"
+    },
+    {
+      "step": "审核发布",
+      "expected": "PUBLISHED",
+      "actual": "PUBLISHED"
+    },
+    {
+      "step": "买家完成",
+      "expected": "COMPLETED",
+      "actual": "COMPLETED"
+    },
+    {
+      "step": "统计金额",
+      "expected": 4560,
+      "actual": 4560
+    }
+  ]
+}

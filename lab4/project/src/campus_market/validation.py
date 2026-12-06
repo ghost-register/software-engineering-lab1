@@ -61,9 +61,17 @@ def integer(value, field: str, default: int, minimum: int, maximum: int) -> int:
     """Parse pagination and versions without accepting floats or booleans."""
     if value is None or value == "":
         return default
-    if isinstance(value, bool) or not re.fullmatch(r"[0-9]+", str(value)):
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
         raise DomainError(f"{field}必须是整数")
-    result = int(value)
+    if isinstance(value, str):
+        if not re.fullmatch(r"[0-9]+", value):
+            raise DomainError(f"{field}必须是整数")
+        normalized = value.lstrip("0") or "0"
+        if len(normalized) > len(str(maximum)):
+            raise DomainError(f"{field}超出允许范围")
+        result = int(normalized)
+    else:
+        result = value
     if not minimum <= result <= maximum:
         raise DomainError(f"{field}超出允许范围")
     return result

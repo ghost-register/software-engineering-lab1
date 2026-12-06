@@ -1,0 +1,10 @@
+{
+  "unexpected_exception_found": false,
+  "scope": "长度1至5000的数字字符串",
+  "tool": "Hypothesis",
+  "version": "6.170.29",
+  "phase": "fixed",
+  "executions_including_shrinking": 1200,
+  "max_examples": 1200,
+  "derandomize": true
+}

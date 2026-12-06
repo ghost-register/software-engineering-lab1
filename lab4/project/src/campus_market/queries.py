@@ -108,8 +108,11 @@ class QueryService:
             actor = self._actor(repo, actor_id)
             row = dict(repo.get("products", product_id))
             related = actor and repo.one(
-                "SELECT id FROM reservations WHERE product_id=? AND buyer_id=?",
-                (product_id, actor.id),
+                "SELECT id FROM reservations WHERE product_id=? AND buyer_id=? AND "
+                "((?='RESERVED' AND status='PENDING_SELLER') OR "
+                "(?='CONFIRMED' AND status='SELLER_CONFIRMED') OR "
+                "(?='COMPLETED' AND status='COMPLETED'))",
+                (product_id, actor.id, row["status"], row["status"], row["status"]),
             )
             privileged = actor and (actor.id == row["seller_id"] or actor.role == "ADMIN")
             require(
@@ -141,7 +144,8 @@ class QueryService:
             actor = repo.actor(actor_id)
             column = "r.buyer_id" if side == "buyer" else "p.seller_id"
             return repo.all(
-                "SELECT r.*,p.title,p.seller_id,p.status AS product_status "
+                "SELECT r.*,coalesce(r.title_snapshot,'历史商品') AS title,"
+                "p.seller_id,p.status AS product_status "
                 f"FROM reservations r JOIN products p ON p.id=r.product_id WHERE {column}=? "
                 "ORDER BY r.created_at DESC,r.id",
                 (actor.id,),
@@ -162,7 +166,7 @@ class QueryService:
             )
             row.update(
                 {
-                    "title": product["title"],
+                    "title": row["title_snapshot"] or "历史商品",
                     "seller_id": product["seller_id"],
                     "product_status": product["status"],
                 }

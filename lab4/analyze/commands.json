@@ -1,0 +1,126 @@
+[
+  {
+    "tool": "Pylint",
+    "phase": "baseline",
+    "command": [
+      "-m",
+      "pylint",
+      "--rcfile=project/pyproject.toml",
+      "--ignore-none=no",
+      "--output-format=json",
+      "test/baseline/src/campus_market"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "alerts": 0
+  },
+  {
+    "tool": "Bandit",
+    "phase": "baseline",
+    "command": [
+      "-m",
+      "bandit",
+      "-r",
+      "test/baseline/src/campus_market",
+      "-f",
+      "json",
+      "-q"
+    ],
+    "exit_code": 1,
+    "stderr": "",
+    "alerts": 11
+  },
+  {
+    "tool": "Pylint",
+    "phase": "fixed",
+    "command": [
+      "-m",
+      "pylint",
+      "--rcfile=project/pyproject.toml",
+      "--ignore-none=no",
+      "--output-format=json",
+      "project/src/campus_market"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "alerts": 0
+  },
+  {
+    "tool": "Bandit",
+    "phase": "fixed",
+    "command": [
+      "-m",
+      "bandit",
+      "-r",
+      "project/src/campus_market",
+      "-f",
+      "json",
+      "-q"
+    ],
+    "exit_code": 1,
+    "stderr": "",
+    "alerts": 11
+  },
+  {
+    "tool": "Pylint",
+    "phase": "injected",
+    "command": [
+      "-m",
+      "pylint",
+      "--rcfile=project/pyproject.toml",
+      "--ignore-none=no",
+      "--output-format=json",
+      "analyze/injected/before/seed_cases.py"
+    ],
+    "exit_code": 14,
+    "stderr": "",
+    "alerts": 3
+  },
+  {
+    "tool": "Bandit",
+    "phase": "injected",
+    "command": [
+      "-m",
+      "bandit",
+      "-r",
+      "analyze/injected/before/seed_cases.py",
+      "-f",
+      "json",
+      "-q"
+    ],
+    "exit_code": 1,
+    "stderr": "",
+    "alerts": 5
+  },
+  {
+    "tool": "Pylint",
+    "phase": "injected_fixed",
+    "command": [
+      "-m",
+      "pylint",
+      "--rcfile=project/pyproject.toml",
+      "--ignore-none=no",
+      "--output-format=json",
+      "analyze/injected/after/seed_cases.py"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "alerts": 0
+  },
+  {
+    "tool": "Bandit",
+    "phase": "injected_fixed",
+    "command": [
+      "-m",
+      "bandit",
+      "-r",
+      "analyze/injected/after/seed_cases.py",
+      "-f",
+      "json",
+      "-q"
+    ],
+    "exit_code": 1,
+    "stderr": "",
+    "alerts": 3
+  }
+]

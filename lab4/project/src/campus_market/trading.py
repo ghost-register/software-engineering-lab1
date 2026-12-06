@@ -76,6 +76,7 @@ class TradingService(Service):
                     "product_id": product_id,
                     "buyer_id": actor.id,
                     "price_snapshot": product["price_cents"],
+                    "title_snapshot": product["title"],
                     "status": Status.PENDING,
                     "created_at": timestamp,
                 },

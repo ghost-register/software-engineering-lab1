@@ -1,0 +1,41 @@
+[
+  {
+    "type": "warning",
+    "module": "seed_cases",
+    "obj": "evaluate_expression",
+    "line": 11,
+    "column": 11,
+    "endLine": 11,
+    "endColumn": 27,
+    "path": "analyze\\injected\\before\\seed_cases.py",
+    "symbol": "eval-used",
+    "message": "Use of eval",
+    "message-id": "W0123"
+  },
+  {
+    "type": "error",
+    "module": "seed_cases",
+    "obj": "read_name",
+    "line": 22,
+    "column": 11,
+    "endLine": 22,
+    "endColumn": 22,
+    "path": "analyze\\injected\\before\\seed_cases.py",
+    "symbol": "no-member",
+    "message": "Instance of 'NoneType' has no 'upper' member",
+    "message-id": "E1101"
+  },
+  {
+    "type": "refactor",
+    "module": "seed_cases",
+    "obj": "read_without_closing",
+    "line": 27,
+    "column": 13,
+    "endLine": 27,
+    "endColumn": 41,
+    "path": "analyze\\injected\\before\\seed_cases.py",
+    "symbol": "consider-using-with",
+    "message": "Consider using 'with' for resource-allocating operations",
+    "message-id": "R1732"
+  }
+]

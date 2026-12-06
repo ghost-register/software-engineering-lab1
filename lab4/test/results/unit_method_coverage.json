@@ -1,0 +1,10 @@
+{
+  "object": "TradingService.reserve",
+  "metric": "statement coverage within AST method range, including inner operation",
+  "start_line": 41,
+  "end_line": 103,
+  "covered": 29,
+  "statements": 29,
+  "percent": 100.0,
+  "missing_lines": []
+}

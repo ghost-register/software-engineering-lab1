@@ -31,6 +31,9 @@ class ImageStore:
                     if kind not in {"PNG", "JPEG"}:
                         raise DomainError("只支持真实JPEG或PNG图片")
                     image.verify()
+                # JPEG verify() does not necessarily decode every scanline.
+                with Image.open(BytesIO(data)) as decoded:
+                    decoded.load()
         except (
             UnidentifiedImageError,
             OSError,

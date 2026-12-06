@@ -363,7 +363,9 @@ class MarketCase(unittest.TestCase):
         reservation = self.reservation(product)
         with self.assertRaises(sqlite3.IntegrityError), self.db.transaction() as connection:
             connection.execute(
-                "INSERT INTO reservations SELECT 'duplicate',product_id,buyer_id,"
+                "INSERT INTO reservations "
+                "(id,product_id,buyer_id,price_snapshot,status,reason,created_at,confirmed_at,completed_at) "
+                "SELECT 'duplicate',product_id,buyer_id,"
                 "price_snapshot,status,reason,created_at,confirmed_at,completed_at "
                 "FROM reservations WHERE id=?",
                 (reservation["id"],),
