@@ -1,0 +1,5 @@
+46c75b2570c00d4f56bde2ed4d19eb51bc63d041 lab4: document reviewed findings, crash replay and real passing Actions evidence
+202934fe153bebbf240645871ea09f379b1529c7 lab4: fix bounded input, historical visibility and truncated image validation; add CI
+e248a745197e1626440af30060964b7cee6549fe lab4: preserve reproducible baseline, focused unit and integration tests
+823a9ed35a723fe43e83c6ce3ff6b0768850758e lab3: 整理未压缩交付目录、可编辑报告草稿及构建运行证据
+f6b2a3e6e69539ecf7a4b40b15dc2421e75f113f lab3: 修复回归问题并验证构建、权限、并发与浏览器完整交易流程

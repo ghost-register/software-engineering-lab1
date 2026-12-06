@@ -1,0 +1,129 @@
+diff --git a/lab4/project/src/campus_market/database.py b/lab4/project/src/campus_market/database.py
+index 7a6a387..0f1d0d8 100644
+--- a/lab4/project/src/campus_market/database.py
++++ b/lab4/project/src/campus_market/database.py
+@@ -38,6 +38,10 @@ class Database:
+             connection.execute("PRAGMA journal_mode=WAL")
+             script = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+             connection.executescript(script)
++            columns = {row["name"] for row in connection.execute("PRAGMA table_info(reservations)")}
++            if "title_snapshot" not in columns:
++                connection.execute("ALTER TABLE reservations ADD COLUMN title_snapshot TEXT")
++            # Old titles cannot be recovered reliably from a seller's current draft.
+ 
+     @contextmanager
+     def read(self):
+diff --git a/lab4/project/src/campus_market/images.py b/lab4/project/src/campus_market/images.py
+index afae26b..15986d4 100644
+--- a/lab4/project/src/campus_market/images.py
++++ b/lab4/project/src/campus_market/images.py
+@@ -31,6 +31,9 @@ class ImageStore:
+                     if kind not in {"PNG", "JPEG"}:
+                         raise DomainError("只支持真实JPEG或PNG图片")
+                     image.verify()
++                # JPEG verify() does not necessarily decode every scanline.
++                with Image.open(BytesIO(data)) as decoded:
++                    decoded.load()
+         except (
+             UnidentifiedImageError,
+             OSError,
+diff --git a/lab4/project/src/campus_market/queries.py b/lab4/project/src/campus_market/queries.py
+index c0c5f63..3dbd892 100644
+--- a/lab4/project/src/campus_market/queries.py
++++ b/lab4/project/src/campus_market/queries.py
+@@ -108,8 +108,11 @@ class QueryService:
+             actor = self._actor(repo, actor_id)
+             row = dict(repo.get("products", product_id))
+             related = actor and repo.one(
+-                "SELECT id FROM reservations WHERE product_id=? AND buyer_id=?",
+-                (product_id, actor.id),
++                "SELECT id FROM reservations WHERE product_id=? AND buyer_id=? AND "
++                "((?='RESERVED' AND status='PENDING_SELLER') OR "
++                "(?='CONFIRMED' AND status='SELLER_CONFIRMED') OR "
++                "(?='COMPLETED' AND status='COMPLETED'))",
++                (product_id, actor.id, row["status"], row["status"], row["status"]),
+             )
+             privileged = actor and (actor.id == row["seller_id"] or actor.role == "ADMIN")
+             require(
+@@ -141,7 +144,8 @@ class QueryService:
+             actor = repo.actor(actor_id)
+             column = "r.buyer_id" if side == "buyer" else "p.seller_id"
+             return repo.all(
+-                "SELECT r.*,p.title,p.seller_id,p.status AS product_status "
++                "SELECT r.*,coalesce(r.title_snapshot,'历史商品') AS title,"
++                "p.seller_id,p.status AS product_status "
+                 f"FROM reservations r JOIN products p ON p.id=r.product_id WHERE {column}=? "
+                 "ORDER BY r.created_at DESC,r.id",
+                 (actor.id,),
+@@ -162,7 +166,7 @@ class QueryService:
+             )
+             row.update(
+                 {
+-                    "title": product["title"],
++                    "title": row["title_snapshot"] or "历史商品",
+                     "seller_id": product["seller_id"],
+                     "product_status": product["status"],
+                 }
+diff --git a/lab4/project/src/campus_market/schema.sql b/lab4/project/src/campus_market/schema.sql
+index b914329..da0c298 100644
+--- a/lab4/project/src/campus_market/schema.sql
++++ b/lab4/project/src/campus_market/schema.sql
+@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS reviews (
+ CREATE TABLE IF NOT EXISTS reservations (
+  id TEXT PRIMARY KEY, product_id TEXT NOT NULL REFERENCES products(id),
+  buyer_id TEXT NOT NULL REFERENCES users(id), price_snapshot INTEGER NOT NULL,
++ title_snapshot TEXT,
+  status TEXT NOT NULL CHECK(status IN
+  ('PENDING_SELLER','SELLER_CONFIRMED','CANCELLED','REJECTED','CLOSED','COMPLETED')),
+  reason TEXT, created_at TEXT NOT NULL, confirmed_at TEXT, completed_at TEXT
+diff --git a/lab4/project/src/campus_market/trading.py b/lab4/project/src/campus_market/trading.py
+index ed1e3a8..5cc6ee3 100644
+--- a/lab4/project/src/campus_market/trading.py
++++ b/lab4/project/src/campus_market/trading.py
+@@ -76,6 +76,7 @@ class TradingService(Service):
+                     "product_id": product_id,
+                     "buyer_id": actor.id,
+                     "price_snapshot": product["price_cents"],
++                    "title_snapshot": product["title"],
+                     "status": Status.PENDING,
+                     "created_at": timestamp,
+                 },
+diff --git a/lab4/project/src/campus_market/validation.py b/lab4/project/src/campus_market/validation.py
+index fe70ea3..ea67811 100644
+--- a/lab4/project/src/campus_market/validation.py
++++ b/lab4/project/src/campus_market/validation.py
+@@ -61,9 +61,17 @@ def integer(value, field: str, default: int, minimum: int, maximum: int) -> int:
+     """Parse pagination and versions without accepting floats or booleans."""
+     if value is None or value == "":
+         return default
+-    if isinstance(value, bool) or not re.fullmatch(r"[0-9]+", str(value)):
++    if isinstance(value, bool) or not isinstance(value, (str, int)):
+         raise DomainError(f"{field}必须是整数")
+-    result = int(value)
++    if isinstance(value, str):
++        if not re.fullmatch(r"[0-9]+", value):
++            raise DomainError(f"{field}必须是整数")
++        normalized = value.lstrip("0") or "0"
++        if len(normalized) > len(str(maximum)):
++            raise DomainError(f"{field}超出允许范围")
++        result = int(normalized)
++    else:
++        result = value
+     if not minimum <= result <= maximum:
+         raise DomainError(f"{field}超出允许范围")
+     return result
+diff --git a/lab4/project/tests/test_market.py b/lab4/project/tests/test_market.py
+index 5d616d0..c85f2e4 100644
+--- a/lab4/project/tests/test_market.py
++++ b/lab4/project/tests/test_market.py
+@@ -363,7 +363,9 @@ class MarketCase(unittest.TestCase):
+         reservation = self.reservation(product)
+         with self.assertRaises(sqlite3.IntegrityError), self.db.transaction() as connection:
+             connection.execute(
+-                "INSERT INTO reservations SELECT 'duplicate',product_id,buyer_id,"
++                "INSERT INTO reservations "
++                "(id,product_id,buyer_id,price_snapshot,status,reason,created_at,confirmed_at,completed_at) "
++                "SELECT 'duplicate',product_id,buyer_id,"
+                 "price_snapshot,status,reason,created_at,confirmed_at,completed_at "
+                 "FROM reservations WHERE id=?",
+                 (reservation["id"],),
