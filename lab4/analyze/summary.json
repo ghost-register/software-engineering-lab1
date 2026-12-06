@@ -1,0 +1,56 @@
+{
+  "reviewed_only": true,
+  "formula": "FP / (TP + FP), reviewed alert proportion; not population FPR",
+  "tools": [
+    {
+      "tool": "Pylint",
+      "version": "4.1.5",
+      "TP": 3,
+      "FP": 0,
+      "reviewed": 3,
+      "false_alert_percent": 0
+    },
+    {
+      "tool": "Bandit",
+      "version": "1.9.4",
+      "TP": 3,
+      "FP": 2,
+      "reviewed": 5,
+      "false_alert_percent": 40
+    },
+    {
+      "tool": "Codex current session",
+      "version": "no independent API model version recorded",
+      "TP": 5,
+      "FP": 0,
+      "reviewed": 5,
+      "false_alert_percent": 0
+    }
+  ],
+  "seed_detection": {
+    "I-01": [
+      "Pylint",
+      "Bandit",
+      "LLM"
+    ],
+    "I-02": [
+      "Bandit",
+      "LLM"
+    ],
+    "I-03": [
+      "Pylint"
+    ],
+    "I-04": [
+      "Pylint"
+    ],
+    "I-05": [
+      "Bandit"
+    ]
+  },
+  "limitations": [
+    "LLM最多五项输出包含三项原生问题和两项植入问题，不把未列出的植入项称为已检出。",
+    "抽样比例受选择影响；LLM与规则工具本轮输出范围不同，不能用此表比较总体召回率。",
+    "Pylint与Bandit未报告三处原生业务问题，零告警不代表无缺陷。",
+    "Bandit修复后应用仍有11条报告，未逐项复核其余9条；修复后的植入样本仍有3条低危报告。"
+  ]
+}

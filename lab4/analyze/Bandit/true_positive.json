@@ -1,0 +1,41 @@
+[
+  {
+    "id": "I-01",
+    "CWE": 95,
+    "name": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 11,
+    "At": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+    "origin": "injected",
+    "reason": "调用 eval 直接执行不可信输入。",
+    "evidence": "Bandit/injected_raw.json",
+    "fix": "限定字面量解析。",
+    "rule": "B307"
+  },
+  {
+    "id": "I-02",
+    "CWE": 78,
+    "name": "subprocess call with shell=True identified, security issue.",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 16,
+    "At": "subprocess call with shell=True identified, security issue.",
+    "origin": "injected",
+    "reason": "命令字符串直接进入 shell=True。",
+    "evidence": "Bandit/injected_raw.json",
+    "fix": "固定 argv，操作白名单，shell=False。",
+    "rule": "B602"
+  },
+  {
+    "id": "I-05",
+    "CWE": 502,
+    "name": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 34,
+    "At": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+    "origin": "injected",
+    "reason": "pickle.loads 可在反序列化时执行对象构造逻辑。",
+    "evidence": "Bandit/injected_raw.json",
+    "fix": "更换为 JSON 数据交换格式。",
+    "rule": "B301"
+  }
+]

@@ -8,3 +8,5 @@
 - `chat.txt`：访谈、AI交互和审查记录。
 
 实验报告另行提交，不放在仓库里。
+
+后续的设计、实现和测试材料分别保存在 `lab2`、`lab3`、`lab4`。实验四的运行与复测方法见 [lab4说明](lab4/README.md)，自动测试配置在 `.github/workflows/ci.yml`。

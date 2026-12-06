@@ -1,0 +1,43 @@
+{
+  "tests": 59,
+  "subtests": 19,
+  "method_coverage": {
+    "object": "TradingService.reserve",
+    "metric": "statement coverage within AST method range, including inner operation",
+    "start_line": 41,
+    "end_line": 103,
+    "covered": 29,
+    "statements": 29,
+    "percent": 100.0,
+    "missing_lines": []
+  },
+  "integration_module_count": 11,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.53.1",
+  "ci_run": "https://github.com/ghost-register/software-engineering-lab1/actions/runs/47609711287",
+  "ci_commit": "202934fe153bebbf240645871ea09f379b1529c7",
+  "ci_success": "success",
+  "fuzz_baseline": {
+    "unexpected_exception_found": true,
+    "minimized_length": 4301,
+    "artifact": "corpus/hypothesis_minimized_page.txt",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\25574\\Documents\\Codex\\2026-10-27\\ni\\work\\submission-repository\\lab4\\test\\fuzz\\discover.py\", line 31, in unexpected\n    validation.integer(\"1\" * length, \"页码\", 1, 1, 100000)\n  File \"C:\\Users\\25574\\Documents\\Codex\\2026-10-27\\ni\\work\\submission-repository\\lab4\\test\\baseline\\src\\campus_market\\validation.py\", line 66, in integer\n    result = int(value)\n             ^^^^^^^^^^\nValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit\n",
+    "tool": "Hypothesis",
+    "version": "6.170.29",
+    "phase": "baseline",
+    "executions_including_shrinking": 44,
+    "max_examples": 1200,
+    "derandomize": true
+  },
+  "fuzz_fixed": {
+    "unexpected_exception_found": false,
+    "scope": "长度1至5000的数字字符串",
+    "tool": "Hypothesis",
+    "version": "6.170.29",
+    "phase": "fixed",
+    "executions_including_shrinking": 1200,
+    "max_examples": 1200,
+    "derandomize": true
+  }
+}

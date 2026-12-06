@@ -1,0 +1,62 @@
+[
+  {
+    "id": "N-01",
+    "CWE": 20,
+    "name": "超长数字直接转换引发未处理异常",
+    "File": "test/baseline/src/campus_market/validation.py",
+    "Line": 66,
+    "At": "超长数字直接转换引发未处理异常",
+    "origin": "native",
+    "reason": "正则只限定字符，没有限制转 int 前的有效位数。4301 位数字触发解释器安全限制。",
+    "evidence": "test/results/baseline_reproductions.json；fuzz_baseline.json；regression_before.xml",
+    "fix": "先去前导零、检查有效位数和数值范围，不关闭 Python 安全限制。"
+  },
+  {
+    "id": "N-02",
+    "CWE": 862,
+    "name": "历史预约错误授予新私有版本读取权限",
+    "File": "test/baseline/src/campus_market/queries.py",
+    "Line": 110,
+    "At": "历史预约错误授予新私有版本读取权限",
+    "origin": "native",
+    "reason": "related 只查是否有过预约，没有限制当前商品与预约的对应状态；历史列表还直接使用当前商品标题。",
+    "evidence": "test/results/baseline_reproductions.json；test/regression/test_original_defects.py",
+    "fix": "限定允许参与者读取的状态对，预约创建时记录标题快照；旧记录快照留空并显示历史商品。"
+  },
+  {
+    "id": "N-03",
+    "CWE": 20,
+    "name": "JPEG verify 未检测截断扫描数据",
+    "File": "test/baseline/src/campus_market/images.py",
+    "Line": 36,
+    "At": "JPEG verify 未检测截断扫描数据",
+    "origin": "native",
+    "reason": "JPEG 可通过 verify 但在像素加载时失败；仅验证结构不足以判断可解码。",
+    "evidence": "test/fuzz/corpus/truncated.jpg，645字节JPEG截去1字节，load 报 truncated",
+    "fix": "verify 后重新打开并完整 load，在写入磁盘之前统一转换为 DomainError。"
+  },
+  {
+    "id": "I-01",
+    "CWE": 95,
+    "name": "不受限制的表达式执行",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 11,
+    "At": "不受限制的表达式执行",
+    "origin": "injected",
+    "reason": "调用方文本直接交给 eval。",
+    "evidence": "before/seed_cases.py 的 evaluate_expression",
+    "fix": "改用字面量解析，缩小支持范围。"
+  },
+  {
+    "id": "I-02",
+    "CWE": 78,
+    "name": "不可信字符串交给 shell",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 16,
+    "At": "不可信字符串交给 shell",
+    "origin": "injected",
+    "reason": "shell=True 解释调用方命令。",
+    "evidence": "before/seed_cases.py 的 run_command",
+    "fix": "固定 argv 与操作白名单，禁用 shell。"
+  }
+]

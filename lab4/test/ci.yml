@@ -1,0 +1,41 @@
+# 实验四：每次提交自动验证修复后的代码。
+name: Campus Market Lab4 CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# 测试只读取仓库，不需要写入权限。
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Unit, integration and fuzz regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lab4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install project and test tools
+        run: python -m pip install -r test/requirements-tools.txt -e ./project
+      # 只统计选定方法的语句覆盖率；不把整个 trading.py 当作一个单元。
+      - name: Run isolated unit tests and check method coverage
+        run: |
+          python -m pytest test/unit --cov=campus_market.trading --cov-branch --cov-report=json:test/results/unit_coverage.json -q
+          python test/check_unit_coverage.py
+      # 使用真实数据库的集成测试、旧用例和三个缺陷的回归均在这里执行。
+      - name: Run all tests including connected integration and fuzz properties
+        run: python -m pytest -q --junitxml=test/results/ci_all.xml
+      # 保存的触发样本必须变为受控校验错误，而不是 Python 未处理异常。
+      - name: Replay saved fuzz input against repaired code
+        run: python test/fuzz/replay.py

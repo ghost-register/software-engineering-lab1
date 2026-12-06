@@ -3,7 +3,6 @@ name: Campus Market Lab4 CI
 on:
   push:
     branches: [main]
-    paths: ['lab4/**', '.github/workflows/ci.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:

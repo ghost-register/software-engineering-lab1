@@ -1,0 +1,24 @@
+[2026-12-06 12:48:46,829] ERROR in app: Exception on /api/products [GET]
+Traceback (most recent call last):
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\lab4-tools\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\lab4-tools\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\lab4-tools\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\lab4-tools\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\submission-repository\lab4\test\baseline\src\campus_market\web.py", line 190, in search
+    return jsonify(queries.products(current_id(), request.args))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\submission-repository\lab4\test\baseline\src\campus_market\queries.py", line 23, in products
+    page = validation.integer(filters.get("page"), "页码", 1, 1, 100000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\submission-repository\lab4\test\baseline\src\campus_market\validation.py", line 66, in integer
+    result = int(value)
+             ^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit

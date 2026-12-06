@@ -1,0 +1,28 @@
+[
+  {
+    "id": "B-FP-B608",
+    "CWE": 89,
+    "name": "Possible SQL injection vector through string-based query construction.",
+    "File": "test/baseline/src/campus_market/queries.py",
+    "Line": 78,
+    "At": "Possible SQL injection vector through string-based query construction.",
+    "origin": "native",
+    "reason": "该条 SELECT 的 where 片段来自固定谓词；关键词与金额等值使用占位符绑定，sort 先经固定字典校验。没有将用户 SQL 文本拼入语句。",
+    "evidence": "test/regression/test_bound_queries.py 的引号、通配符与非法排序回归；对照 queries.py products()",
+    "fix": "保留原始报告，不用全局 nosec 隐藏告警；场景改变时重新评估。",
+    "rule": "B608"
+  },
+  {
+    "id": "B-FP-B105",
+    "CWE": 259,
+    "name": "Possible hardcoded password: 'Campus2026'",
+    "File": "test/baseline/src/campus_market/seed.py",
+    "Line": 10,
+    "At": "Possible hardcoded password: 'Campus2026'",
+    "origin": "native",
+    "reason": "按本实验本机显式 demo 初始化场景评为误报：这是文档公开的演示口令，正常启动不自动创建这些账号，没有真实部署凭据泄露。若用于联网部署，应按真实风险处理。",
+    "evidence": "project/README.md 的公开演示账号；seed_demo 仅显式命令触发，CLI run 默认回环地址",
+    "fix": "保留原始报告，不用全局 nosec 隐藏告警；场景改变时重新评估。",
+    "rule": "B105"
+  }
+]

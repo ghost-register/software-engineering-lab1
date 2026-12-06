@@ -1,0 +1,113 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 145956355184,
+      "run_id": 47609711287,
+      "workflow_name": "Campus Market Lab4 CI",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/ghost-register/software-engineering-lab1/actions/runs/47609711287",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVZPPUs8AAAAh-608cA",
+      "head_sha": "202934fe153bebbf240645871ea09f379b1529c7",
+      "url": "https://api.github.com/repos/ghost-register/software-engineering-lab1/actions/jobs/145956355184",
+      "html_url": "https://github.com/ghost-register/software-engineering-lab1/actions/runs/47609711287/job/145956355184",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-06T04:44:59Z",
+      "started_at": "2026-12-06T04:45:02Z",
+      "completed_at": "2026-12-06T04:45:37Z",
+      "name": "Unit, integration and fuzz regression",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-06T04:45:03Z",
+          "completed_at": "2026-12-06T04:45:03Z"
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-06T04:45:03Z",
+          "completed_at": "2026-12-06T04:45:05Z"
+        },
+        {
+          "name": "Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-06T04:45:05Z",
+          "completed_at": "2026-12-06T04:45:05Z"
+        },
+        {
+          "name": "Install project and test tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-06T04:45:05Z",
+          "completed_at": "2026-12-06T04:45:14Z"
+        },
+        {
+          "name": "Run isolated unit tests and check method coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-06T04:45:14Z",
+          "completed_at": "2026-12-06T04:45:16Z"
+        },
+        {
+          "name": "Run all tests including connected integration and fuzz properties",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-06T04:45:16Z",
+          "completed_at": "2026-12-06T04:45:34Z"
+        },
+        {
+          "name": "Replay saved fuzz input against repaired code",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-06T04:45:34Z",
+          "completed_at": "2026-12-06T04:45:34Z"
+        },
+        {
+          "name": "Post Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-06T04:45:34Z",
+          "completed_at": "2026-12-06T04:45:34Z"
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-06T04:45:34Z",
+          "completed_at": "2026-12-06T04:45:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-06T04:45:34Z",
+          "completed_at": "2026-12-06T04:45:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ghost-register/software-engineering-lab1/check-runs/145956355184",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000004,
+      "runner_name": "GitHub Actions 1000000004",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

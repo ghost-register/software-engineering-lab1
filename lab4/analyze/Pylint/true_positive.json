@@ -1,0 +1,41 @@
+[
+  {
+    "id": "I-01",
+    "CWE": 95,
+    "name": "eval-used",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 11,
+    "At": "eval-used",
+    "origin": "injected",
+    "reason": "参数未经限制交给 eval，可执行任意表达式。",
+    "evidence": "Pylint/injected_raw.json；before/after 源码可对照",
+    "fix": "改用 literal_eval 并限定为字面量；不再承诺支持任意表达式。",
+    "rule": "W0123"
+  },
+  {
+    "id": "I-03",
+    "CWE": 476,
+    "name": "no-member",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 22,
+    "At": "no-member",
+    "origin": "injected",
+    "reason": "局部变量明确赋值为 None，随后调用不存在的 upper 方法。",
+    "evidence": "Pylint/injected_raw.json；before/after 源码可对照",
+    "fix": "使用有效字符串再调用方法。",
+    "rule": "E1101"
+  },
+  {
+    "id": "I-04",
+    "CWE": 775,
+    "name": "consider-using-with",
+    "File": "analyze/injected/before/seed_cases.py",
+    "Line": 27,
+    "At": "consider-using-with",
+    "origin": "injected",
+    "reason": "文件句柄被全局列表持续持有，函数结束仍不关闭。",
+    "evidence": "Pylint/injected_raw.json；before/after 源码可对照",
+    "fix": "使用 with 管理文件生命周期。",
+    "rule": "R1732"
+  }
+]
