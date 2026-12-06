@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\submission-repository\lab4\test\fuzz\replay.py", line 17, in <module>
+    validation.integer(payload, "页码", 1, 1, 100000)
+  File "C:\Users\25574\Documents\Codex\2026-10-27\ni\work\submission-repository\lab4\test\baseline\src\campus_market\validation.py", line 66, in integer
+    result = int(value)
+             ^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
